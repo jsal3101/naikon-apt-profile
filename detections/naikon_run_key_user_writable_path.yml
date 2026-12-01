@@ -1,0 +1,31 @@
+title: Run Key Persistence Pointing to User-Writable Path
+id: b2f902d8-e46c-4d4d-9f62-4a50bbc9f9ff
+status: experimental
+description: |
+    Detects a Run or RunOnce registry value set to launch a program from Temp, Public or
+    ProgramData. Naikon has modified Windows Run keys to persist side-loading hosts.
+references:
+    - https://attack.mitre.org/groups/G0019/
+author: Jenna Salhab
+date: 2026-11-30
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection_key:
+        TargetObject|contains:
+            - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+            - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+    selection_path:
+        Details|contains:
+            - '\AppData\Local\Temp\'
+            - '\Users\Public\'
+            - '\ProgramData\'
+            - '\Downloads\'
+    condition: all of selection_*
+falsepositives:
+    - Software updaters that stage in ProgramData; allowlist by signer or path
+level: medium

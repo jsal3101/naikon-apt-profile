@@ -1,0 +1,238 @@
+{
+  "name": "Naikon (G0019) - Observed TTPs and Detection Coverage",
+  "versions": {
+    "attack": "17",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques attributed to Naikon in MITRE ATT&CK G0019, S0629 (RainyDay) and vendor reporting 2015-2025 (Kaspersky, ThreatConnect, Check Point, Bitdefender, Cluster25, Symantec, Cisco Talos). Score 1 = observed; score 2 = observed and covered by a Sigma rule in /detections.",
+  "filters": {
+    "platforms": [
+      "Windows"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1566.001",
+      "tactic": "initial-access",
+      "score": 2,
+      "comment": "Diplomatic and tender-themed RTF and Office lures | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1204.002",
+      "tactic": "execution",
+      "score": 2,
+      "comment": "Victim opens lure or runs bundled executable | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1047",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "WMI for remote execution during lateral movement | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "score": 2,
+      "comment": "Run-key entries for the loader | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 1,
+      "comment": "Scheduled tasks relaunch the backdoor | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1543.003",
+      "tactic": "persistence",
+      "score": 2,
+      "comment": "RainyDay registers a service | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1137.006",
+      "tactic": "persistence",
+      "score": 1,
+      "comment": "Office add-ins for persistence | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1574.001",
+      "tactic": "persistence",
+      "score": 2,
+      "comment": "DLL search-order hijacking via Outlook Item Finder, ARO 2012, F-Secure fsstm.exe, Mobile Popup Application | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1574.002",
+      "tactic": "persistence",
+      "score": 2,
+      "comment": "DLL side-loading (pre-v17 ID retained for compatibility) | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1036.002",
+      "tactic": "defense-evasion",
+      "score": 2,
+      "comment": "Right-to-left override file names | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1036.004",
+      "tactic": "defense-evasion",
+      "score": 1,
+      "comment": "Services named to look legitimate | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1036.005",
+      "tactic": "defense-evasion",
+      "score": 2,
+      "comment": "Files placed or named to look legitimate | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078.002",
+      "tactic": "defense-evasion",
+      "score": 1,
+      "comment": "Stolen domain credentials | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "defense-evasion",
+      "score": 2,
+      "comment": "Encrypted payload file (rdmin.src) decrypted by loader | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1055",
+      "tactic": "defense-evasion",
+      "score": 2,
+      "comment": "HexINI loader injects Viper beacon into suspended svchost.exe | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1518.001",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "Checks for installed AV | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "Host and network configuration enumeration | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1046",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "Port and service scanning | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1018",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "NetBIOS scanner for host discovery | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 1,
+      "comment": "RainyDay pulls follow-on tools | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1113",
+      "tactic": "collection",
+      "score": 1,
+      "comment": "Aria-body screenshot capability | No rule in this repo yet",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1567.002",
+      "tactic": "exfiltration",
+      "score": 2,
+      "comment": "RainyDay file collector uploads to Dropbox | Detection: see /detections",
+      "enabled": true,
+      "showSubtechniques": false
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffffff",
+      "#f4b860ff",
+      "#4f9d69ff"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "Observed, no detection in repo",
+      "color": "#f4b860ff"
+    },
+    {
+      "label": "Observed, Sigma rule in /detections",
+      "color": "#4f9d69ff"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "author",
+      "value": "Jenna Salhab"
+    },
+    {
+      "name": "last_updated",
+      "value": "2026-11-30"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

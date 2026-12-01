@@ -1,0 +1,44 @@
+title: Office or WordPad Spawning Script Host or Shell - Naikon Lure Execution
+id: cd417fb0-ef2c-41ef-87ed-7739ec196b7c
+status: experimental
+description: |
+    Detects Word, Excel, PowerPoint or WordPad starting a shell, script host or LOLBin.
+    Naikon has used RTF exploit documents and macro-enabled Office lures (diplomatic and
+    procurement themes) to drop and run loaders.
+references:
+    - https://research.checkpoint.com/2020/naikon-apt-cyber-espionage-reloaded/
+    - https://cymulate.com/threats/the-lotus-panda-is-awake-again/
+author: Jenna Salhab
+date: 2026-11-30
+tags:
+    - attack.execution
+    - attack.t1204.002
+    - attack.initial-access
+    - attack.t1566.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\WINWORD.EXE'
+            - '\EXCEL.EXE'
+            - '\POWERPNT.EXE'
+            - '\wordpad.exe'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+            - '\certutil.exe'
+    selection_child_temp:
+        Image|contains: '\AppData\Local\Temp\'
+    condition: selection_parent and 1 of selection_child*
+falsepositives:
+    - Legitimate macros or add-ins that call scripts; baseline per environment
+level: high

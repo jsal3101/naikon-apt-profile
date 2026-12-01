@@ -1,0 +1,32 @@
+title: F-Secure fsstm.exe Executed Outside Install Path - RainyDay Side-Loading Host
+id: bcf09165-b7e8-4456-a48b-5cd7e03b0465
+status: experimental
+description: |
+    Detects execution of fsstm.exe, an F-Secure component, from outside the Program Files folders.
+    Symantec reported Naikon (Firefly) side-loading the RainyDay loader (fspmapi.dll) through
+    this legitimate executable during 2021-2024 intrusions at Asian telecom operators.
+references:
+    - https://www.security.com/threat-intelligence/telecoms-espionage-asia
+    - https://attack.mitre.org/software/S0629/
+author: Jenna Salhab
+date: 2026-11-30
+tags:
+    - attack.defense-evasion
+    - attack.t1574.001
+    - attack.t1036.005
+    - attack.s0629
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        - Image|endswith: '\fsstm.exe'
+        - OriginalFileName: 'fsstm.exe'
+    filter_main_install:
+        Image|startswith:
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
+    condition: selection and not filter_main_install
+falsepositives:
+    - F-Secure products installed to a non-default path
+level: high

@@ -1,0 +1,35 @@
+title: Dropbox API Contacted by Non-Browser, Non-Dropbox Process
+id: 4ac99505-79ff-4d02-84f6-8562ecdf61de
+status: experimental
+description: |
+    Detects DNS queries for Dropbox API domains from processes other than browsers or the
+    Dropbox client. RainyDay's file collector uploads recently changed documents to Dropbox.
+references:
+    - https://www.bitdefender.com/files/News/CaseStudies/study/396/Bitdefender-PR-Whitepaper-NAIKON-creat5397-en-EN.pdf
+    - https://attack.mitre.org/software/S0629/
+author: Jenna Salhab
+date: 2026-11-30
+tags:
+    - attack.exfiltration
+    - attack.t1567.002
+    - attack.s0629
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|endswith:
+            - 'api.dropboxapi.com'
+            - 'content.dropboxapi.com'
+    filter_main_dropbox:
+        Image|endswith: '\Dropbox.exe'
+    filter_main_browsers:
+        Image|endswith:
+            - '\chrome.exe'
+            - '\msedge.exe'
+            - '\firefox.exe'
+            - '\brave.exe'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - Backup or sync tools and scripts that integrate with Dropbox
+level: medium

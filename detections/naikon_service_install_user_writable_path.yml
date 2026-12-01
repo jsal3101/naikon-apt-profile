@@ -1,0 +1,33 @@
+title: Service Installed With Binary in User-Writable Path
+id: 770bf617-9e40-43aa-9963-4458c77349ae
+status: experimental
+description: |
+    Detects a new Windows service (System Event ID 7045) whose image path is in a user-writable
+    folder. RainyDay can create and register a service for execution.
+references:
+    - https://attack.mitre.org/software/S0629/
+author: Jenna Salhab
+date: 2026-11-30
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1543.003
+    - attack.s0629
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_event:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+    selection_path:
+        ImagePath|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+            - '\ProgramData\'
+            - '\Downloads\'
+    condition: all of selection_*
+falsepositives:
+    - Some endpoint agents and driver installers stage service binaries in ProgramData
+level: high

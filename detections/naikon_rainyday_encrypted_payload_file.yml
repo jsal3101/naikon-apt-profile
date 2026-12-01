@@ -1,0 +1,27 @@
+title: RainyDay Encrypted Payload File Created
+id: 734662fc-e271-451f-b02f-6ffa1284a19a
+status: experimental
+description: |
+    Detects creation of rdmin.src, the encrypted payload file that the RainyDay loader decrypts
+    after being side-loaded. Bitdefender noted that Naikon's RainyDay deployments consistently
+    paired a vulnerable executable, a loader DLL and rdmin.src.
+references:
+    - https://www.bitdefender.com/files/News/CaseStudies/study/396/Bitdefender-PR-Whitepaper-NAIKON-creat5397-en-EN.pdf
+    - https://attack.mitre.org/software/S0629/
+author: Jenna Salhab
+date: 2026-11-30
+tags:
+    - attack.defense-evasion
+    - attack.t1027
+    - attack.t1574.001
+    - attack.s0629
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|endswith: '\rdmin.src'
+    condition: selection
+falsepositives:
+    - Unlikely
+level: high
