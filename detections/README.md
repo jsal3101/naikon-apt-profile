@@ -13,6 +13,7 @@ Sigma rules for the behaviors in the report's detection table. They target how N
 | `naikon_remote_thread_into_svchost.yml` | Non-system process injecting into svchost.exe | T1055 | Sysmon EID 8 | high |
 | `naikon_dropbox_api_non_browser.yml` | Dropbox API queried by a process that isn't a browser or the Dropbox client | T1567.002 | Sysmon EID 22 | medium |
 | `naikon_rtlo_filename.yml` | File name containing the U+202E right-to-left override | T1036.002 | Sysmon EID 11 | high |
+![Diamond Model](diamond-model.png.png)
 
 ## Usage
 
